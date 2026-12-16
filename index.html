@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai — UI/UX &amp; Brand Designer</title>
+<meta name="description" content="Portfolio of Kai, a UI/UX and Brand Designer based in Saigon.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/ascii-data.js" defer></script>
+<script src="assets/js/ascii.js" defer></script>
+<script src="assets/js/ascii-bg.js" defer></script>
+<script src="assets/js/ascii-water.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+  <div class="container hero">
+    <h1>I’m Kai, a UI/UX &amp; Brand Designer based in Saigon. <u>Fail to prepare, prepare to fail.</u></h1>
+    <div class="hero-img" id="hero-img" role="img" aria-label="Portrait of Kai, manga-style illustration"><canvas class="ascii" id="ascii" aria-hidden="true"></canvas></div>
+  </div>
+
+  <section class="section container" id="work">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="section container" id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="split even">
+      <div>
+        <p>Independent designer focusing on clean interfaces, visual systems, and digital product experiences. I believe good design—and everything else worth doing—starts with thorough preparation and clear boundaries. Currently working remotely with international clients and startups.</p>
+      </div>
+      <div>
+        <p>Your one stop shop for:</p>
+        <ul class="services" id="services" style="margin-top:24px"></ul>
+      </div>
+    </div>
+    <div class="marquee" id="marquee"></div>
+  </section>
+
+  <section class="section container" id="contact">
+    <h2 class="section-title">Say Hello</h2>
+    <div class="contact-grid">
+      <div class="copy">
+        <p>Looking to start a new project or just want to say hi? Send me an email and I’ll do my best to reply within 24 hrs!</p>
+        <p>If contact forms aren’t your thing... find me on Instagram at <a href="https://instagram.com/kaigihao_" target="_blank" rel="noopener">@kaigihao_</a></p>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <div class="row">
+          <label class="field">First name *<input name="first" placeholder="First Name" required autocomplete="given-name"></label>
+          <label class="field">Last name *<input name="last" placeholder="Last Name" required autocomplete="family-name"></label>
+        </div>
+        <div class="row">
+          <label class="field">Inquiry *<select name="inquiry" required><option>Collab/Client</option><option>Sponsorship</option><option>Other</option></select></label>
+          <label class="field">Email *<input type="email" name="email" placeholder="name@example.com" required autocomplete="email"></label>
+        </div>
+        <label class="field">Message *<textarea name="message" placeholder="Hello..." required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="form-note" id="contact-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="container" id="blog">
+    <h2 class="blog-title">Recent Blogs</h2>
+    <div class="blog" id="blog-list"></div>
+  </div>
+  <div id="newsletter"></div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>
