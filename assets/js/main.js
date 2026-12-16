@@ -117,15 +117,21 @@
   }
 
   /* Forms (front-end validation only; connect to a form backend to actually send) */
-  function bindForm(form, msg, okText) {
+  function bindForm(form, msg, okText, mailto) {
     if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); msg.textContent = "Please fill in the required fields."; return; }
+      if (mailto) {
+        var f = new FormData(form), name = (f.get("first") || "") + " " + (f.get("last") || "");
+        location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent((f.get("inquiry") || "Hello") + " — " + name.trim()) +
+          "&body=" + encodeURIComponent((f.get("message") || "") + "\n\n" + name.trim() + " <" + (f.get("email") || "") + ">");
+        msg.textContent = "Opening your email app…"; return;
+      }
       msg.textContent = okText; form.reset();
     });
   }
-  bindForm($("#contact-form"), $("#contact-msg") || {}, "Thanks! I’ll reply within 24 hrs.");
+  bindForm($("#contact-form"), $("#contact-msg") || {}, "", true);
 
   /* Project detail page */
   var pd = $("#project-detail");
@@ -133,11 +139,14 @@
     var slug = new URLSearchParams(location.search).get("slug");
     var p = S.projects.filter(function (x) { return x.slug === slug; })[0] || S.projects[0];
     document.title = p.title + " — " + S.owner;
-    var im = p.images;
+    var im = p.images, rest = im.slice(1), body = "";
+    var img = function (src) { return '<div class="p-img reveal"><img src="' + src + '" alt="' + esc(p.title) + '" loading="lazy"></div>'; };
+    if (rest.length % 2) body += img(rest.shift());
+    for (var q = 0; q < rest.length; q += 2) body += '<div class="p-two">' + img(rest[q]) + img(rest[q + 1]) + "</div>";
+    var ref = p.reference ? '<p class="ref"><b>Credit</b><br>Design: <a href="' + esc(p.reference.url) + '" target="_blank" rel="noopener">' + esc(p.reference.title) + "</a> by " + esc(p.reference.by) + " on Dribbble. Shown with credit as a study piece for coursework; all rights belong to the original author.</p>" : "";
     pd.innerHTML = '<div class="p-hero"><img src="' + im[0] + '" alt="' + esc(p.title) + '"></div>' +
-      '<div class="p-head reveal"><h1>' + esc(p.title) + "</h1><div><p>" + esc(p.summary) + "</p>" + (p.challenge ? "<p><b>Challenge</b><br>" + esc(p.challenge) + "</p><p><b>Approach</b><br>" + esc(p.approach) + "</p>" : "") + (p.reference ? '<p class="ref"><b>Inspiration</b><br><a href="' + esc(p.reference.url) + '" target="_blank" rel="noopener">' + esc(p.reference.title) + "</a> by " + esc(p.reference.by) + " on Dribbble ↗</p>" : "") + "</div></div>" +
-      '<div class="p-images"><div class="p-img reveal"><img src="' + im[1] + '" alt="" loading="lazy"></div>' +
-      '<div class="p-two"><div class="p-img reveal"><img src="' + im[2] + '" alt="" loading="lazy"></div><div class="p-img reveal"><img src="' + im[3] + '" alt="" loading="lazy"></div></div></div>';
+      '<div class="p-head reveal"><h1>' + esc(p.title) + "</h1><div><p>" + esc(p.summary) + "</p>" + ref + "</div></div>" +
+      '<div class="p-images">' + body + "</div>";
     var mp = $("#more-projects");
     if (mp) mp.innerHTML = S.projects.filter(function (x) { return x !== p; }).slice(0, 3).map(function (x) {
       return '<a href="project.html?slug=' + x.slug + '"><div class="thumb"><img src="' + x.img + '" alt="" loading="lazy"></div><span>' + esc(x.title) + "</span></a>";
